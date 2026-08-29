@@ -1,0 +1,40 @@
+{
+	"version": "1.0",
+	"title": "Hack the Planet theme",
+	"description": "Switches your blog to the Hack the Planet theme — a retro-90s hacker terminal design inspired by the movie Hackers. Set your built-in design to Blank before installing.",
+	"fields": [
+		{
+			"field": "params.subtitle",
+			"label": "Subtitle",
+			"placeholder": "e.g. Zero Cool's blog"
+		},
+		{
+			"field": "params.description",
+			"label": "Description",
+			"placeholder": "Enter your site description here"
+		},
+		{
+			"field": "params.posts_per_page",
+			"label": "Posts per page",
+			"type": "number",
+			"placeholder": "Enter the number of posts per page (default: 10)"
+		},
+		{
+			"field": "params.custom_head_html",
+			"label": "Custom <head> code (tracking scripts, meta tags)",
+			"type": "string",
+			"placeholder": "This will be added before the closing </head>"
+		},
+		{
+			"field": "params.custom_footer",
+			"label": "Custom footer code",
+			"type": "markdown",
+			"placeholder": "This will be added at the end of the footer"
+		},
+		{
+			"field": "params.show_full_posts",
+			"label": "Show full posts on the home/archive/category lists, instead of just an excerpt",
+			"type": "boolean"
+		}
+	]
+}

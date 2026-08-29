@@ -1,0 +1,13 @@
+{{ $description := "" }}
+{{ if .Description }}
+	{{ $description = .Description | plainify | chomp }}
+{{ else if .IsPage }}
+	{{ $description = .Summary | plainify | chomp }}
+{{ else }}
+	{{ $description = or .Site.Params.description .Site.Params.subtitle | plainify | chomp }}
+{{ end }}
+<meta name="description" content="{{ $description | truncate 160 }}">
+<meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#efe9d6" media="(prefers-color-scheme: light)">
+<meta name="author" content="{{ .Site.Params.author.name }}">
+<link rel="canonical" href="{{ .Permalink }}">

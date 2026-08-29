@@ -1,0 +1,14 @@
+{{ partial "head.html" . }}
+<body>
+	{{ partial "header.html" . }}
+	<div class="wrap">
+		<article class="content-page not-found">
+			<h1 class="page-title">Access Denied</h1>
+			<p class="page-content">404 — trace terminated. This page doesn't exist on the mainframe. Get back to <a href="{{ .Site.BaseURL }}">the front door</a> before the Feds show up.</p>
+		</article>
+	</div>
+	{{ partial "footer.html" . }}
+	{{ partial "custom_footer.html" . }}
+	{{ partial "back-to-top.html" . }}
+</body>
+</html>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+	<rect width="600" height="400" fill="#0b0f1e"/>
+
+	<!-- circuit trace: cyan -->
+	<g transform="translate(40,40)" fill="none" stroke="#00fff2" stroke-width="3" stroke-linecap="round" opacity="0.55">
+		<polyline points="0,0 0,26 34,26 34,58"/>
+		<circle cx="0" cy="0" r="4" fill="#00fff2" stroke="none"/>
+		<circle cx="34" cy="58" r="4" fill="#00fff2" stroke="none"/>
+	</g>
+
+	<!-- binary bursts: green -->
+	<text x="120" y="35" font-family="monospace" font-size="14" fill="#39ff14" opacity="0.5" letter-spacing="1">01001</text>
+	<text x="330" y="150" font-family="monospace" font-size="14" fill="#39ff14" opacity="0.4" letter-spacing="1">11010</text>
+	<text x="60" y="245" font-family="monospace" font-size="14" fill="#39ff14" opacity="0.45" letter-spacing="1">00101</text>
+	<text x="440" y="330" font-family="monospace" font-size="14" fill="#39ff14" opacity="0.4" letter-spacing="1">10011</text>
+
+	<!-- angle brackets: magenta -->
+	<g transform="translate(210,45)" fill="none" stroke="#ff00c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+		<path d="M0,0 L-14,14 L0,28"/>
+		<path d="M26,0 L40,14 L26,28"/>
+	</g>
+
+	<!-- open padlock: magenta -->
+	<g transform="translate(500,70)" fill="none" stroke="#ff00c8" stroke-width="3" opacity="0.6">
+		<rect x="-14" y="4" width="28" height="20" rx="3"/>
+		<path d="M-8,4 v-9 a8,8 0 0 1 16,0 v3"/>
+		<circle cx="0" cy="14" r="2.2" fill="#ff00c8" stroke="none"/>
+	</g>
+
+	<!-- globe / "the planet": acid green -->
+	<g transform="translate(300,255)" fill="none" stroke="#d4ff00" stroke-width="2.5" opacity="0.55">
+		<circle cx="0" cy="0" r="22"/>
+		<ellipse cx="0" cy="0" rx="22" ry="8"/>
+		<ellipse cx="0" cy="0" rx="8" ry="22"/>
+	</g>
+
+	<!-- radar pings: green -->
+	<g transform="translate(120,320)" fill="none" stroke="#39ff14">
+		<circle cx="0" cy="0" r="9" opacity="0.7" stroke-width="2"/>
+		<circle cx="0" cy="0" r="17" opacity="0.45" stroke-width="2"/>
+		<circle cx="0" cy="0" r="25" opacity="0.25" stroke-width="2"/>
+	</g>
+
+	<!-- circuit trace: cyan, lower right -->
+	<g transform="translate(430,190)" fill="none" stroke="#00fff2" stroke-width="3" stroke-linecap="round" opacity="0.5">
+		<polyline points="0,40 0,14 -30,14 -30,-10"/>
+		<circle cx="0" cy="40" r="4" fill="#00fff2" stroke="none"/>
+		<circle cx="-30" cy="-10" r="4" fill="#00fff2" stroke="none"/>
+	</g>
+
+	<!-- minimal skull: green, hacker-culture nod -->
+	<g transform="translate(555,235) scale(0.55)" fill="none" stroke="#39ff14" stroke-width="3" opacity="0.5">
+		<path d="M0,-18 C11,-18 18,-9 18,2 C18,10 12,14 12,20 L-12,20 C-12,14 -18,10 -18,2 C-18,-9 -11,-18 0,-18 Z"/>
+		<circle cx="-7" cy="0" r="4" fill="#39ff14" stroke="none"/>
+		<circle cx="7" cy="0" r="4" fill="#39ff14" stroke="none"/>
+		<path d="M-4,10 L-1,14 L2,10"/>
+	</g>
+
+	<!-- chevron: acid, bottom-left -->
+	<g transform="translate(30,120)" fill="none" stroke="#d4ff00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+		<polyline points="0,0 16,16 0,32"/>
+	</g>
+
+	<!-- dash bar: magenta -->
+	<g transform="translate(175,190) rotate(-10)" opacity="0.6">
+		<rect x="0" y="0" width="46" height="6" rx="3" fill="#ff00c8"/>
+	</g>
+
+	<!-- dash bar: cyan -->
+	<g transform="translate(390,60) rotate(14)" opacity="0.55">
+		<rect x="0" y="0" width="46" height="6" rx="3" fill="#00fff2"/>
+	</g>
+
+	<!-- prompt caret: green -->
+	<text x="410" y="290" font-family="monospace" font-size="26" fill="#39ff14" opacity="0.55">&gt;_</text>
+
+	<!-- small dot cluster -->
+	<circle cx="245" cy="100" r="3.5" fill="#39ff14" opacity="0.6"/>
+	<circle cx="258" cy="112" r="3.5" fill="#39ff14" opacity="0.6"/>
+	<circle cx="90" cy="180" r="4" fill="#00fff2" opacity="0.5"/>
+	<circle cx="520" cy="360" r="4" fill="#ff00c8" opacity="0.5"/>
+	<circle cx="20" cy="365" r="3.5" fill="#d4ff00" opacity="0.55"/>
+</svg>

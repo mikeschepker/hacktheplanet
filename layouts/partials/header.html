@@ -1,0 +1,41 @@
+<header class="masthead">
+	<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle terminal and printout mode">
+		<span aria-hidden="true">🖨️</span>
+	</button>
+	<div class="masthead-inner">
+		<a class="site-title" href="{{ .Site.BaseURL }}">
+			<span class="site-title-text">{{ .Site.Title }}</span>
+		</a>
+		{{ with .Site.Params.subtitle }}<p class="site-subtitle">{{ . }}</p>{{ end }}
+		<nav class="site-nav" aria-label="Main navigation">
+			<ul>
+				<li><a href="{{ .Site.BaseURL }}">Home</a></li>
+				{{ range .Site.Menus.main }}
+					<li><a href="{{ .URL }}">{{ .Name }}</a></li>
+				{{ end }}
+			</ul>
+		</nav>
+	</div>
+</header>
+<script>
+(function () {
+	var btn = document.getElementById('theme-toggle');
+	if (!btn) return;
+	var icon = btn.querySelector('span');
+	function current() {
+		var attr = document.documentElement.getAttribute('data-theme');
+		if (attr === 'light' || attr === 'dark') return attr;
+		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	}
+	function sync() {
+		icon.textContent = current() === 'dark' ? '🖨️' : '🖥️';
+	}
+	sync();
+	btn.addEventListener('click', function () {
+		var next = current() === 'dark' ? 'light' : 'dark';
+		document.documentElement.setAttribute('data-theme', next);
+		try { localStorage.setItem('htp-theme', next); } catch (e) {}
+		sync();
+	});
+})();
+</script>

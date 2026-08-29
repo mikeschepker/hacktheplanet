@@ -1,0 +1,33 @@
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+	(function () {
+		try {
+			var t = localStorage.getItem('htp-theme');
+			if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+		} catch (e) {}
+	})();
+	</script>
+	<title>{{ .Title }}{{ if ne .Title .Site.Title }} // {{ .Site.Title }}{{ end }}</title>
+
+	{{ with .Site.Params.author.avatar }}
+		<link rel="icon" href="{{ . }}">
+		<link rel="apple-touch-icon" href="{{ . }}">
+	{{ end }}
+
+	{{ partial "meta.html" . }}
+	{{ partial "og.html" . }}
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="{{ "css/style.css" | absURL }}?{{ .Site.Params.theme_seconds }}">
+
+	{{ partial "microblog_head.html" . }}
+
+	{{ with .Site.Params.custom_head_html }}
+		{{ . | safeHTML }}
+	{{ end }}
+</head>

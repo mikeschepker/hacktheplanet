@@ -1,0 +1,15 @@
+# theme.toml for a Hugo theme
+# See https://github.com/spf13/hugoThemes#themetoml for an example
+
+name = "Hack the Planet"
+license = "MIT"
+licenselink = "https://github.com/mikeschepker/hacktheplanet/blob/main/LICENSE.md"
+description = "A retro-90s hacker terminal theme inspired by the movie Hackers — phosphor-green CRT text, neon poster accents, and terminal-window post cards."
+homepage = "https://github.com/mikeschepker/hacktheplanet"
+tags = ["blog", "dark", "retro", "terminal"]
+features = ["blog"]
+min_version = 0.20
+
+[author]
+name = "Mike Schepker"
+homepage = "https://github.com/mikeschepker"

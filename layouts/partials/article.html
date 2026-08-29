@@ -1,0 +1,87 @@
+<article class="post post-full h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+	<meta itemprop="mainEntityOfPage" content="{{ .Permalink }}">
+	{{ $image := .Site.Params.ogimage }}
+	{{ if .Params.photos }}
+		{{ $image = index .Params.photos 0 }}
+	{{ else if .Params.images }}
+		{{ $image = index .Params.images 0 | absURL }}
+	{{ end }}
+	<meta itemprop="image" content="{{ $image }}">
+	<span itemprop="author" itemscope itemtype="http://schema.org/Person" style="display:none">
+		<meta itemprop="name" content="{{ .Site.Params.author.name }}">
+	</span>
+	<span itemprop="publisher" itemscope itemtype="http://schema.org/Organization" style="display:none">
+		<meta itemprop="name" content="{{ .Site.Title }}">
+		<meta itemprop="logo" content="{{ .Site.Params.author.avatar }}">
+	</span>
+	{{ if not .Lastmod.IsZero }}
+		<meta itemprop="dateModified" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+	{{ end }}
+	{{ if .Title }}
+		<h1 class="post-title p-name" itemprop="name headline">{{ .Title }}</h1>
+		{{ $check := substr .Content 0 30 }}
+		{{ if in $check "--excerpt--" }}
+			<div class="excerpt"><p>{{ .Summary }}</p></div>
+			<div class="post-content e-content" itemprop="articleBody">{{ .Content }}</div>
+		{{ else }}
+			<div class="post-content e-content" itemprop="articleBody">{{ .Content }}</div>
+		{{ end }}
+	{{ else }}
+		<div class="post-content e-content" itemprop="articleBody">{{ .Content }}</div>
+	{{ end }}
+
+	{{ if templates.Exists "partials/reply-by-email.html" }}
+		<p class="email-reply">{{ partial "reply-by-email.html" . }}</p>
+	{{ end }}
+	{{ if templates.Exists "partials/conversation-link.html" }}
+		<p class="conversation-link">{{ partial "conversation-link.html" . }}</p>
+	{{ end }}
+	{{ if templates.Exists "partials/microblog_syndication.html" }}
+		{{ partial "microblog_syndication.html" . }}
+	{{ end }}
+
+	<div class="post-meta">
+		<time class="post-date dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05.000-07:00" }}" itemprop="datePublished">
+			<a class="u-url" href="{{ .RelPermalink }}">{{ .Date.Format "Jan 2, 2006" }}</a>
+		</time>
+		{{ with .Params.categories }}
+			<span class="post-categories">
+				{{ range . }}
+					<a class="post-category" href="{{ $.Site.BaseURL }}categories/{{ . | urlize }}">{{ . }}</a>
+				{{ end }}
+			</span>
+		{{ end }}
+	</div>
+</article>
+
+{{ if eq .Type "post" }}
+	{{ $posts := where .Site.Pages "Type" "post" }}
+	{{ $prev := "" }}
+	{{ $next := "" }}
+	{{ range $i, $p := $posts }}
+		{{ if eq $p.RelPermalink $.RelPermalink }}
+			{{ if gt $i 0 }}{{ $next = index $posts (sub $i 1) }}{{ end }}
+			{{ if lt (add $i 1) (len $posts) }}{{ $prev = index $posts (add $i 1) }}{{ end }}
+		{{ end }}
+	{{ end }}
+	{{ if or $prev $next }}
+		<nav class="post-nav" aria-label="Post navigation">
+			{{ if $prev }}
+				<a class="post-nav-link post-nav-prev" href="{{ $prev.RelPermalink }}" rel="prev">
+					<span class="post-nav-label">&larr; Older</span>
+					<span class="post-nav-title">{{ if $prev.Title }}{{ $prev.Title }}{{ else }}{{ $prev.Summary | plainify | truncate 40 }}{{ end }}</span>
+				</a>
+			{{ end }}
+			{{ if $next }}
+				<a class="post-nav-link post-nav-next" href="{{ $next.RelPermalink }}" rel="next">
+					<span class="post-nav-label">Newer &rarr;</span>
+					<span class="post-nav-title">{{ if $next.Title }}{{ $next.Title }}{{ else }}{{ $next.Summary | plainify | truncate 40 }}{{ end }}</span>
+				</a>
+			{{ end }}
+		</nav>
+	{{ end }}
+{{ end }}
+
+{{ if .Site.Params.include_conversation }}
+	<script type="text/javascript" src="https://micro.blog/conversation.js?url={{ .Permalink }}"></script>
+{{ end }}
